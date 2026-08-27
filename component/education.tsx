@@ -10,7 +10,7 @@ const stagger = {
 
 const item = {
   hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 
 const educationData = [
@@ -77,35 +77,35 @@ export default function Education() {
           >
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-500 via-purple-500 to-cyan-500" />
             <div className="pl-3 sm:pl-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-                <h3 className="text-white font-bold text-lg group-hover:text-indigo-300 transition-colors">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <h3 className="text-white font-extrabold text-xl group-hover:text-indigo-300 transition-colors">
                   {edu.institution}
                 </h3>
-                <span className="inline-flex items-center gap-1 text-xs text-slate-400 font-mono bg-white/[0.04] px-2.5 py-1 rounded-md border border-white/[0.06] w-fit">
-                  <Calendar className="w-3 h-3 text-slate-500" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-100 font-mono bg-white/[0.06] px-3 py-1 rounded-md border border-white/[0.1] w-fit">
+                  <Calendar className="w-3.5 h-3.5 text-indigo-400" />
                   {edu.period}
                 </span>
               </div>
 
-              <p className="text-indigo-400 text-sm font-semibold mb-2">
+              <p className="text-indigo-300 text-base font-bold mb-2">
                 {edu.degree}
               </p>
 
               {edu.details.map((d) => (
-                <p key={d} className="text-slate-300 text-sm font-medium">
+                <p key={d} className="text-slate-100 text-base font-semibold">
                   {d}
                 </p>
               ))}
 
               {edu.courses && (
-                <div className="mt-5 pt-4 border-t border-white/[0.06]">
-                  <p className="text-slate-300 text-xs font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
+                <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                  <p className="text-white text-sm font-bold uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-indigo-400" />
                     Relevant Coursework
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {edu.courses.map((c) => (
-                      <span key={c} className="tech-badge">
+                      <span key={c} className="tech-badge text-xs px-2.5 py-1">
                         {c}
                       </span>
                     ))}
@@ -125,28 +125,28 @@ export default function Education() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="mt-10"
       >
-        <div className="flex items-center gap-2 mb-4">
-          <Award className="w-4 h-4 text-indigo-400" />
-          <h3 className="text-white font-semibold text-base">
+        <div className="flex items-center gap-2.5 mb-4">
+          <Award className="w-5 h-5 text-indigo-400" />
+          <h3 className="text-white font-bold text-lg">
             Academic Achievements
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {achievements.map((a) => (
             <motion.div
               key={a.exam}
               whileHover={{ y: -2 }}
-              className="p-4 rounded-xl bg-[#0d1020]/80 border border-white/[0.08] hover:border-indigo-500/30 transition-all flex flex-col justify-between"
+              className="p-5 rounded-xl bg-[#0d1020]/90 border border-white/[0.1] hover:border-indigo-500/40 transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono text-slate-400 font-medium">{a.exam}</span>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-mono text-slate-300 font-semibold">{a.exam}</span>
+                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                     {a.badge}
                   </span>
                 </div>
-                <p className="text-slate-200 text-sm font-semibold">{a.rank}</p>
+                <p className="text-white text-base sm:text-lg font-bold">{a.rank}</p>
               </div>
             </motion.div>
           ))}

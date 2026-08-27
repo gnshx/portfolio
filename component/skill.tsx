@@ -10,7 +10,7 @@ const stagger = {
 
 const item = {
   hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 
 const skillCategories = [
@@ -87,16 +87,16 @@ export default function Skill() {
             >
               <div className={`h-1 w-full bg-gradient-to-r ${cat.barColor} absolute top-0 left-0 opacity-60 group-hover:opacity-100 transition-opacity`} />
               
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className={`p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] ${cat.accent}`}>
-                  <IconComponent className="w-4 h-4" />
+              <div className="flex items-center gap-3 mb-4">
+                <div className={`p-2.5 rounded-lg bg-white/[0.06] border border-white/[0.1] ${cat.accent}`}>
+                  <IconComponent className="w-5 h-5" />
                 </div>
-                <h3 className="text-white font-bold text-sm tracking-tight">{cat.title}</h3>
+                <h3 className="text-white font-extrabold text-base tracking-tight">{cat.title}</h3>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {cat.skills.map((s) => (
-                  <span key={s} className="tech-badge">
+                  <span key={s} className="tech-badge text-xs px-2.5 py-1">
                     {s}
                   </span>
                 ))}
