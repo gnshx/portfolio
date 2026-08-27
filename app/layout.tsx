@@ -17,13 +17,17 @@ export const metadata: Metadata = {
   description: "Portfolio of Nukala Devi Sai Ganesh — CS undergraduate at IIT Bhilai",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-[#080a15] text-[#e2e8f0] font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
         {children}
       </body>
     </html>

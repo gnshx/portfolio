@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { FolderGit2, CheckCircle2, Layers } from "lucide-react";
 
 const stagger = {
   hidden: {},
@@ -9,7 +10,7 @@ const stagger = {
 
 const item = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
 const projects = [
@@ -24,8 +25,9 @@ const projects = [
       "PostgreSQL as primary source of truth with Prisma for type-safe database access",
       "Redis read-through caching and persisted read models for efficient analytics",
     ],
-    accent: "from-accent-indigo to-blue-500",
-    borderAccent: "hover:border-accent-indigo/30",
+    accent: "from-indigo-500 to-blue-500",
+    borderAccent: "hover:border-indigo-500/35",
+    badgeColor: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
   },
   {
     title: "Table Retrieval System",
@@ -38,8 +40,9 @@ const projects = [
       "Reciprocal Rank Fusion (RRF) to combine multiple retrieval signals",
       "Achieved 86.7% precision, 84.3% recall, 84.0% F1, and 0.850 MRR",
     ],
-    accent: "from-accent-cyan to-teal-500",
-    borderAccent: "hover:border-accent-cyan/30",
+    accent: "from-cyan-500 to-teal-500",
+    borderAccent: "hover:border-cyan-500/35",
+    badgeColor: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
   },
   {
     title: "Subscription Tracker API",
@@ -52,8 +55,9 @@ const projects = [
       "Automated renewal reminders at 7, 5, 2, and 1 days before renewal",
       "Upstash Workflows for asynchronous scheduling and background processing",
     ],
-    accent: "from-accent-violet to-purple-500",
-    borderAccent: "hover:border-accent-violet/30",
+    accent: "from-purple-500 to-violet-500",
+    borderAccent: "hover:border-purple-500/35",
+    badgeColor: "text-purple-400 bg-purple-500/10 border-purple-500/20",
   },
   {
     title: "AI-Powered ATS Resume Evaluator",
@@ -66,59 +70,81 @@ const projects = [
       "Drag-and-drop PDF upload with PDF.js processing pipeline",
       "ATS compatibility scoring, skill-gap analysis, and personalized feedback",
     ],
-    accent: "from-accent-pink to-rose-500",
-    borderAccent: "hover:border-accent-pink/30",
+    accent: "from-pink-500 to-rose-500",
+    borderAccent: "hover:border-pink-500/35",
+    badgeColor: "text-pink-400 bg-pink-500/10 border-pink-500/20",
   },
 ];
 
 export default function Project() {
   return (
     <div>
-      <h2 className="section-heading">Projects</h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="section-heading">Projects</h2>
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+          <FolderGit2 className="w-3.5 h-3.5" />
+          Featured Engineering
+        </span>
+      </div>
 
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="space-y-6 mt-8"
+        className="space-y-6"
       >
         {projects.map((proj) => (
           <motion.div
             key={proj.title}
             variants={item}
             whileHover={{ y: -3, transition: { duration: 0.2 } }}
-            className={`glass-card p-8 relative overflow-hidden group ${proj.borderAccent}`}
+            className={`glass-card p-6 sm:p-8 relative overflow-hidden group ${proj.borderAccent}`}
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${proj.accent} opacity-0 group-hover:opacity-[0.03] transition-opacity duration-500`} />
+            {/* Soft Ambient Card Gradient */}
+            <div className={`absolute top-0 right-0 w-80 h-80 bg-gradient-to-br ${proj.accent} opacity-0 group-hover:opacity-[0.04] blur-3xl transition-opacity duration-500 pointer-events-none`} />
 
-            <div className="relative">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+            <div className="relative z-10">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                 <div>
-                  <h3 className="text-white font-semibold text-lg">{proj.title}</h3>
-                  <p className="text-slate-400 text-sm">{proj.subtitle}</p>
+                  <div className="flex items-center gap-2.5 mb-1">
+                    <FolderGit2 className="w-5 h-5 text-indigo-400" />
+                    <h3 className="text-white font-bold text-xl group-hover:text-indigo-300 transition-colors">
+                      {proj.title}
+                    </h3>
+                  </div>
+                  <p className="text-slate-400 text-xs sm:text-sm font-medium">{proj.subtitle}</p>
                 </div>
+
+                <span className={`inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-md border w-fit ${proj.badgeColor}`}>
+                  <Layers className="w-3 h-3" />
+                  Engineering Project
+                </span>
               </div>
 
-              <p className="text-slate-300 text-sm leading-relaxed mb-5">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
                 {proj.description}
               </p>
 
-              <div className="mb-5">
-                <p className="text-slate-200 text-sm font-medium mb-2">Key Features</p>
-                <ul className="space-y-2">
+              <div className="mb-5 p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                <p className="text-white text-xs font-semibold uppercase tracking-wider mb-3 text-slate-400">
+                  Key Features & Architecture
+                </p>
+                <ul className="space-y-2.5">
                   {proj.highlights.map((h, i) => (
-                    <li key={i} className="flex gap-3 text-slate-300 text-sm leading-relaxed">
-                      <span className={`mt-2 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${proj.accent} shrink-0`} />
-                      {h}
+                    <li key={i} className="flex items-start gap-2.5 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-2">
                 {proj.tech.map((t) => (
-                  <span key={t} className="tech-badge text-xs">{t}</span>
+                  <span key={t} className="tech-badge">
+                    {t}
+                  </span>
                 ))}
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { GraduationCap, Award, BookOpen, Calendar } from "lucide-react";
 
 const stagger = {
   hidden: {},
@@ -9,7 +10,7 @@ const stagger = {
 
 const item = {
   hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.5 } },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
 const educationData = [
@@ -45,45 +46,68 @@ const educationData = [
 ];
 
 const achievements = [
-  { exam: "JEE Advanced", rank: "All India Rank ~5,426" },
-  { exam: "JEE Main", rank: "All India Rank ~5,606 · 99.54 percentile" },
-  { exam: "TS/AP EAMCET", rank: "Rank ~600" },
+  { exam: "JEE Advanced", rank: "All India Rank ~5,426", badge: "AIR ~5,426" },
+  { exam: "JEE Main", rank: "All India Rank ~5,606 · 99.54 percentile", badge: "99.54 %ile" },
+  { exam: "TS/AP EAMCET", rank: "Rank ~600", badge: "Top 600" },
 ];
 
 export default function Education() {
   return (
     <div>
-      <h2 className="section-heading">Education</h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="section-heading">Education</h2>
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+          <GraduationCap className="w-3.5 h-3.5" />
+          Academic Journey
+        </span>
+      </div>
 
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="mt-8 space-y-6"
+        className="space-y-6"
       >
         {educationData.map((edu) => (
           <motion.div
             key={edu.institution}
             variants={item}
-            className="glass-card p-6 relative overflow-hidden"
+            className="glass-card p-6 sm:p-7 relative overflow-hidden group hover:border-indigo-500/30"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent-indigo to-accent-cyan" />
-            <div className="pl-4">
-              <h3 className="text-white font-semibold text-lg">{edu.institution}</h3>
-              <p className="text-accent-indigo text-sm font-medium mt-1">{edu.degree}</p>
-              <p className="text-slate-400 text-sm mt-1">{edu.period}</p>
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-500 via-purple-500 to-cyan-500" />
+            <div className="pl-3 sm:pl-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                <h3 className="text-white font-bold text-lg group-hover:text-indigo-300 transition-colors">
+                  {edu.institution}
+                </h3>
+                <span className="inline-flex items-center gap-1 text-xs text-slate-400 font-mono bg-white/[0.04] px-2.5 py-1 rounded-md border border-white/[0.06] w-fit">
+                  <Calendar className="w-3 h-3 text-slate-500" />
+                  {edu.period}
+                </span>
+              </div>
+
+              <p className="text-indigo-400 text-sm font-semibold mb-2">
+                {edu.degree}
+              </p>
+
               {edu.details.map((d) => (
-                <p key={d} className="text-slate-300 text-sm mt-2">{d}</p>
+                <p key={d} className="text-slate-300 text-sm font-medium">
+                  {d}
+                </p>
               ))}
+
               {edu.courses && (
-                <div className="mt-4">
-                  <p className="text-slate-200 text-sm font-medium mb-2">
+                <div className="mt-5 pt-4 border-t border-white/[0.06]">
+                  <p className="text-slate-300 text-xs font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
                     Relevant Coursework
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {edu.courses.map((c) => (
-                      <span key={c} className="tech-badge">{c}</span>
+                      <span key={c} className="tech-badge">
+                        {c}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -93,25 +117,38 @@ export default function Education() {
         ))}
       </motion.div>
 
+      {/* ACHIEVEMENTS */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="mt-8"
+        className="mt-10"
       >
-        <h3 className="text-white font-semibold text-base mb-4">
-          Academic Achievements
-        </h3>
-        <div className="grid gap-3">
+        <div className="flex items-center gap-2 mb-4">
+          <Award className="w-4 h-4 text-indigo-400" />
+          <h3 className="text-white font-semibold text-base">
+            Academic Achievements
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {achievements.map((a) => (
-            <div
+            <motion.div
               key={a.exam}
-              className="flex items-center justify-between p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]"
+              whileHover={{ y: -2 }}
+              className="p-4 rounded-xl bg-[#0d1020]/80 border border-white/[0.08] hover:border-indigo-500/30 transition-all flex flex-col justify-between"
             >
-              <span className="text-white text-sm font-medium">{a.exam}</span>
-              <span className="text-white text-sm">{a.rank}</span>
-            </div>
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono text-slate-400 font-medium">{a.exam}</span>
+                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                    {a.badge}
+                  </span>
+                </div>
+                <p className="text-slate-200 text-sm font-semibold">{a.rank}</p>
+              </div>
+            </motion.div>
           ))}
         </div>
       </motion.div>

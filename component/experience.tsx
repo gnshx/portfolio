@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Briefcase, Calendar, CheckCircle2, Building2 } from "lucide-react";
 
 const stagger = {
   hidden: {},
@@ -9,39 +10,48 @@ const stagger = {
 
 const item = {
   hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
 export default function Experience() {
   return (
     <div>
-      <h2 className="section-heading">Experience</h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="section-heading">Experience</h2>
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+          <Briefcase className="w-3.5 h-3.5" />
+          Industry Internship
+        </span>
+      </div>
 
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="glass-card p-8 mt-8 relative overflow-hidden"
+        className="glass-card p-6 sm:p-8 relative overflow-hidden group hover:border-purple-500/30"
       >
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent-violet to-accent-pink" />
+        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-indigo-500" />
 
-        <div className="pl-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div className="pl-3 sm:pl-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-6 border-b border-white/[0.06]">
             <div>
-              <h3 className="text-white font-semibold text-lg">
+              <h3 className="text-white font-bold text-xl group-hover:text-purple-300 transition-colors">
                 Software Engineering / QA Intern
               </h3>
-              <p className="text-accent-violet text-sm font-medium">
-                Dass Scientific Research Labs
-              </p>
+              <div className="flex items-center gap-2 mt-1.5 text-purple-400 font-semibold text-sm">
+                <Building2 className="w-4 h-4 text-purple-400" />
+                <span>Dass Scientific Research Labs</span>
+              </div>
             </div>
-            <span className="text-slate-400 text-sm whitespace-nowrap">
+
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-mono bg-white/[0.04] px-3 py-1.5 rounded-lg border border-white/[0.08] w-fit shrink-0">
+              <Calendar className="w-3.5 h-3.5 text-purple-400" />
               Jun 2026 – Aug 2026
             </span>
           </div>
 
-          <p className="text-slate-300 leading-relaxed text-sm mb-6">
+          <p className="text-slate-300 leading-relaxed text-sm sm:text-base mb-6">
             During my internship at Dass Scientific Research Labs, I worked on
             software testing and quality assurance across multiple applications,
             focusing on identifying defects, validating functionality, and
@@ -49,10 +59,10 @@ export default function Experience() {
           </p>
 
           <div>
-            <p className="text-slate-200 text-sm font-medium mb-3">
-              What I worked on
+            <p className="text-white text-xs font-semibold uppercase tracking-wider mb-4 text-slate-400">
+              Key Contributions & Work
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-3.5">
               {[
                 "Tested multiple software applications across different development workflows to identify functional issues and potential defects.",
                 "Analyzed application behavior and reproduced reported issues to help the development team diagnose and resolve problems.",
@@ -63,10 +73,10 @@ export default function Experience() {
                 <motion.li
                   key={i}
                   variants={item}
-                  className="flex gap-3 text-slate-300 text-sm leading-relaxed"
+                  className="flex items-start gap-3 text-slate-300 text-sm sm:text-base leading-relaxed"
                 >
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent-violet shrink-0" />
-                  {text}
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-1" />
+                  <span>{text}</span>
                 </motion.li>
               ))}
             </ul>
