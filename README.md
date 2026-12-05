@@ -1,64 +1,11 @@
-# Personal Portfolio
+# NDS Ganesh · Engineering portfolio
 
-My personal developer portfolio built with **Next.js, TypeScript, and Tailwind CSS**.
+Next.js portfolio featuring distributed systems, applied AI, and product engineering. The homepage and case studies are prerendered. The archive is searchable and supports role filters.
 
-It showcases my projects, experience, education, technical skills, and achievements, with modern animations and an interactive **Vanta.js Globe** background.
+## Local development
 
-## Tech Stack
+Use Node.js 22 and run `npm ci`, then `npm run dev`.
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* Motion
-* Vanta.js
-* Three.js
+Run `npm run lint`, `npm run test:unit`, `npm run build`, and `npm run typecheck`. To run browser and axe checks, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`.
 
-## Getting Started
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/gnshx/<repository-name>.git
-cd <repository-name>
-```
-
-### Install Dependencies
-
-```bash
-npm install
-```
-
-### Run the Development Server
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000 in your browser.
-
-## Build
-
-```bash
-npm run build
-npm run start
-```
-
-## Sections
-
-* About Me
-* Education
-* Experience
-* Skills
-* Projects
-* Achievements
-* Contact
-
-## Author
-
-**Nukala Devi Sai Ganesh**
-
-Computer Science & Engineering — **IIT Bhilai**
-
-* GitHub: https://github.com/gnshx
-* Email: [devisaiganeshn@gmail.com](mailto:devisaiganeshn@gmail.com)
+Project data lives in `content/projects.ts` and `content/archive.ts`. See [the evidence manifest](docs/evidence.md) for source commits and interpretation of reported metrics.
