@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "NDS Ganesh | Portfolio",
-  description: "Portfolio of Nukala Devi Sai Ganesh — CS undergraduate at IIT Bhilai",
+  description: "Nukala Devi Sai Ganesh, IIT Bhilai Computer Science undergraduate. Explore backend systems, applied AI, and engineering projects.",
 };
 
 export default function RootLayout({

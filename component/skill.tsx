@@ -17,7 +17,7 @@ const skillCategories = [
   {
     title: "Languages",
     icon: Code,
-    skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL", "C"],
+    skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL", "Go"],
     accent: "text-indigo-400",
     barColor: "from-indigo-500 to-blue-500",
   },
@@ -31,21 +31,21 @@ const skillCategories = [
   {
     title: "Backend Development",
     icon: Server,
-    skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Authentication", "Authorization"],
+    skills: ["Node.js", "Express.js", "FastAPI", "REST APIs", "WebSockets", "Idempotency"],
     accent: "text-purple-400",
     barColor: "from-purple-500 to-violet-500",
   },
   {
     title: "Databases & Data Layer",
     icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "Redis", "Prisma", "Mongoose"],
+    skills: ["PostgreSQL", "Redis", "Prisma", "Transactions", "Database Constraints"],
     accent: "text-pink-400",
     barColor: "from-pink-500 to-rose-500",
   },
   {
     title: "AI & Information Retrieval",
     icon: Sparkles,
-    skills: ["BM25", "Dense Retrieval", "Sentence Transformers", "RAG", "Embeddings", "Semantic Search"],
+    skills: ["Hybrid Retrieval", "RAG", "Entity Resolution", "PyTorch", "Model Evaluation"],
     accent: "text-amber-400",
     barColor: "from-amber-500 to-orange-500",
   },

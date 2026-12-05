@@ -9,7 +9,7 @@ import Experience from "@/component/experience";
 import Skill from "@/component/skill";
 import Project from "@/component/project";
 import Contact from "@/component/contact";
-import { ArrowDown, Code2, Sparkles, Terminal, Award } from "lucide-react";
+import { Code2, Sparkles, Terminal, Award } from "lucide-react";
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -59,11 +59,11 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl leading-relaxed font-normal mb-8">
-              CS undergraduate at{" "}
+              Computer Science undergraduate at{" "}
               <span className="text-indigo-400 font-semibold underline decoration-indigo-500/40 underline-offset-4">
                 IIT Bhilai
               </span>{" "}
-              building scalable software, backend systems, and AI-driven applications.
+              building concurrent backend systems, retrieval pipelines, and test-verified AI tools.
             </p>
 
             {/* Action Buttons */}
@@ -95,8 +95,8 @@ export default function Home() {
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400 font-medium">JEE Advanced</p>
-                  <p className="text-sm text-white font-semibold">AIR ~5,426</p>
+                  <p className="text-xs text-slate-400 font-medium">Systems</p>
+                  <p className="text-sm text-white font-semibold">FairLab scheduling</p>
                 </div>
               </div>
 
@@ -105,8 +105,8 @@ export default function Home() {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400 font-medium">JEE Main</p>
-                  <p className="text-sm text-white font-semibold">99.54 Percentile</p>
+                  <p className="text-xs text-slate-400 font-medium">Applied AI</p>
+                  <p className="text-sm text-white font-semibold">FeedbackRAG retrieval</p>
                 </div>
               </div>
             </div>

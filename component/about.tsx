@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { User, Cpu, Code2, Target } from "lucide-react";
+import { User, Cpu, Target } from "lucide-react";
 
 const stagger = {
   hidden: {},
@@ -37,33 +37,27 @@ export default function About() {
           Hi, I&apos;m{" "}
           <span className="text-white font-bold">Nukala Devi Sai Ganesh</span>,
           a Computer Science undergraduate at{" "}
-          <span className="text-indigo-300 font-bold underline decoration-indigo-500/40 underline-offset-4">IIT Bhilai</span> with a
-          strong interest in software engineering, backend systems, and AI-driven
-          applications.
+          <span className="text-indigo-300 font-bold underline decoration-indigo-500/40 underline-offset-4">IIT Bhilai</span>,
+          graduating in 2027. I build concurrent backend systems and applied AI tools.
         </motion.p>
 
         <motion.p variants={item} className="text-slate-100 leading-relaxed text-lg sm:text-xl">
-          I enjoy building practical, scalable software — from competitive programming
-          analytics platforms and production-ready APIs to information retrieval systems
-          and AI-powered tools. I&apos;m particularly interested in understanding how
-          systems work under the hood and turning complex problems into reliable,
-          maintainable solutions.
+          Recent work includes FairLab, a fairness-aware lab reservation system, and
+          FeedbackRAG, a retrieval pipeline that uses evidence checks to decide when to
+          spend more compute. For the Amazon ML Challenge, I worked on matching business
+          records across millions of reference entities.
         </motion.p>
 
         <motion.div variants={item} className="p-5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-start gap-4">
           <Cpu className="w-6 h-6 text-indigo-400 shrink-0 mt-0.5" />
           <p className="text-slate-100 leading-relaxed text-lg">
-            My technical interests include full-stack development, backend engineering,
-            databases, distributed systems, and AI/information retrieval. I primarily work
-            with TypeScript, JavaScript, Python, C++, Next.js, Node.js, PostgreSQL,
-            MongoDB, and Redis.
+            I work primarily with TypeScript, Python, and PostgreSQL. I use regression
+            tests, simulations, and benchmark comparisons to verify project behavior.
           </p>
         </motion.div>
 
         <motion.p variants={item} className="text-slate-100 leading-relaxed text-lg sm:text-xl">
-          Outside of development, I enjoy problem solving and competitive programming,
-          and I have a strong academic background demonstrated through my performance in
-          JEE Advanced, JEE Main, and TS/AP EAMCET.
+          Outside project work, I enjoy competitive programming. I built CodePulse to see what practice data can tell me about where to improve.
         </motion.p>
 
         <motion.div variants={item} className="p-5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-start gap-4">
