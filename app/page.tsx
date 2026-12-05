@@ -1,184 +1,87 @@
-"use client";
-
-import { motion } from "framer-motion";
-import VantaGlobe from "@/component/vanta-globe";
-import Navbar from "@/component/navbar";
-import About from "@/component/about";
-import Education from "@/component/education";
-import Experience from "@/component/experience";
-import Skill from "@/component/skill";
-import Project from "@/component/project";
-import Contact from "@/component/contact";
-import { ArrowDown, Code2, Sparkles, Terminal, Award } from "lucide-react";
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+import Link from "next/link";
+import { projects } from "@/content/projects";
+import { Showcase } from "@/component/showcase";
 
 export default function Home() {
   return (
-    <>
-      <VantaGlobe />
+    <main id="main" className="shell">
+      <section className="hero" aria-labelledby="intro">
+        <div>
+          <p className="eyebrow intro-name"><span /> Nukala Devi Sai Ganesh <span className="intro-school"> / IIT Bhilai ’27</span></p>
+          <h1 id="intro">Building reliable systems <em>and applied AI.</em></h1>
+          <p className="hero-copy">Computer science at IIT Bhilai. I work on concurrent backend systems, retrieval pipelines, and software agents that can show their work.</p>
+          <div className="actions">
+            <a className="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            <a className="button" href="/resume/software-engineering.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div className="hero-panel">
+          <p className="eyebrow"><span className="status-dot" /> Project evidence</p>
+          <Link href="/projects/fairlab"><strong>84</strong><span>Workstations in FairLab’s lab layout</span><i aria-hidden="true">↗</i></Link>
+          <Link href="/projects/entity-resolution"><strong>8.47M</strong><span>Reference entities in Amazon ML Challenge</span><i aria-hidden="true">↗</i></Link>
+          <Link href="/projects/feedbackrag"><strong>96</strong><span>Passing tests in FeedbackRAG’s reported run</span><i aria-hidden="true">↗</i></Link>
+        </div>
+      </section>
 
-      <div className="relative z-10 min-h-screen">
-        <Navbar />
+      <section id="work" className="section">
+        <div className="section-head">
+          <div><p className="eyebrow">Portfolio</p><h2>Selected engineering work</h2></div>
+          <Link className="button" href="/projects">Project archive <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="project-grid">{projects.map(project => <Showcase key={project.slug} project={project} />)}</div>
+      </section>
 
-        <main className="mx-auto max-w-5xl px-5 sm:px-8 pt-32 sm:pt-40 pb-24 space-y-24 sm:space-y-32">
-          {/* HERO SECTION */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative"
-          >
-            {/* Ambient Hero Glow */}
-            <div className="absolute -top-20 left-1/4 w-96 h-96 bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full" />
-            <div className="absolute -top-10 right-1/4 w-80 h-80 bg-cyan-500/10 blur-[100px] pointer-events-none rounded-full" />
+      <section className="section split" id="experience">
+        <div><p className="eyebrow">Experience</p><h2>Software quality in practice</h2></div>
+        <article className="plain-card">
+          <p className="eyebrow">Jun–Aug 2026</p>
+          <h3>Software Engineering / QA Intern</h3>
+          <p>Dass Scientific Research Labs</p>
+          <ul>
+            <li>Tested application workflows against functional requirements.</li>
+            <li>Reproduced reported defects and documented observed behavior for diagnosis.</li>
+            <li>Worked with developers during debugging and validation.</li>
+          </ul>
+        </article>
+      </section>
 
-            {/* Status Pill */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6 backdrop-blur-md"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Available for Software Engineering Opportunities</span>
-            </motion.div>
+      <section className="section split">
+        <div><p className="eyebrow">Research</p><h2>Applied ML &amp; evaluation</h2></div>
+        <div className="plain-card">
+          <p>Adaptive retrieval, large-scale entity matching, and candidate ranking from mass spectra. The research notes link to experiment records and explain the scope of reported results.</p>
+          <Link className="text-link" href="/research">Explore research and competitions ↗</Link>
+        </div>
+      </section>
 
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight mb-6 leading-[1.08]">
-              <span className="gradient-title">NDS Ganesh</span>
-            </h1>
+      <section className="section split">
+        <div><p className="eyebrow">Capabilities</p><h2>Engineering by example</h2></div>
+        <div className="plain-card links-list">
+          <Link href="/projects/fairlab">Concurrency and data integrity <span>FairLab ↗</span></Link>
+          <Link href="/projects/feedbackrag">Retrieval and model evaluation <span>FeedbackRAG ↗</span></Link>
+          <Link href="/projects/warrant">Approval, reliability and auditability <span>Warrant ↗</span></Link>
+          <Link href="/projects/codepulse">Asynchronous full-stack systems <span>CodePulse ↗</span></Link>
+        </div>
+      </section>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl leading-relaxed font-normal mb-8">
-              CS undergraduate at{" "}
-              <span className="text-indigo-400 font-semibold underline decoration-indigo-500/40 underline-offset-4">
-                IIT Bhilai
-              </span>{" "}
-              building scalable software, backend systems, and AI-driven applications.
-            </p>
+      <section className="section split" id="writing">
+        <div><p className="eyebrow">Writing</p><h2>Engineering notes</h2></div>
+        <div className="plain-card"><p>Notes on reservation integrity, retrieval budgets, and the limits of test-verified repairs.</p><Link className="text-link" href="/writing">Read the notes ↗</Link></div>
+      </section>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mb-14">
-              <a href="#projects" className="btn-primary">
-                <Code2 className="w-4 h-4" />
-                View Projects
-              </a>
-              <a href="#contact" className="btn-secondary">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                Get in Touch
-              </a>
-            </div>
+      <section id="about" className="section split">
+        <div><p className="eyebrow">About</p><h2>IIT Bhilai</h2></div>
+        <div className="plain-card"><h3>B.Tech. in Computer Science and Engineering</h3><p>2023–2027 · Expected May 2027</p><p>Coursework includes operating systems, databases, distributed algorithms and natural language processing.</p><p>JEE Advanced AIR approximately 5,426 · JEE Main 99.54 percentile</p></div>
+      </section>
 
-            {/* Quick Highlight Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-white/5">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <Terminal className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">Institution</p>
-                  <p className="text-sm text-white font-semibold">IIT Bhilai &apos;27</p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <Award className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">JEE Advanced</p>
-                  <p className="text-sm text-white font-semibold">AIR ~5,426</p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">JEE Main</p>
-                  <p className="text-sm text-white font-semibold">99.54 Percentile</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ABOUT SECTION */}
-          <motion.section
-            id="about"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <About />
-          </motion.section>
-
-          {/* EDUCATION SECTION */}
-          <motion.section
-            id="education"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Education />
-          </motion.section>
-
-          {/* EXPERIENCE SECTION */}
-          <motion.section
-            id="experience"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Experience />
-          </motion.section>
-
-          {/* SKILLS SECTION */}
-          <motion.section
-            id="skills"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Skill />
-          </motion.section>
-
-          {/* PROJECTS SECTION */}
-          <motion.section
-            id="projects"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Project />
-          </motion.section>
-
-          {/* CONTACT SECTION */}
-          <motion.section
-            id="contact"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Contact />
-          </motion.section>
-        </main>
-      </div>
-    </>
+      <section id="contact" className="section split">
+        <div><p className="eyebrow">Contact</p><h2>Get in touch</h2></div>
+        <div className="actions">
+          <a className="button primary" href="mailto:devisaiganeshn@gmail.com">Email ↗</a>
+          <a className="button" href="https://github.com/gnshx">GitHub ↗</a>
+          <a className="button" href="https://www.linkedin.com/in/devi-sai-ganesh-nukala-186a45365/">LinkedIn ↗</a>
+          <Link className="button" href="/resume">Résumé ↗</Link>
+        </div>
+      </section>
+    </main>
   );
 }
