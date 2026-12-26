@@ -8,4 +8,4 @@ Use Node.js 24 and run `npm ci`, then `npm run dev`. Check changes with `npm run
 
 Project order, results, education and skills are in `component/content.ts`. The first two projects link to their engineering evidence. Update the highlights in `app/page.tsx` when changing the featured projects.
 
-The globe uses a dot projection of the [Natural Earth land dataset](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Both illustrations are local SVGs. The orbit respects reduced motion. Inter and DM Serif Display are served locally under the licenses in `public/fonts`.
+The globe uses a dot projection of the [Natural Earth land dataset](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). The rotating Earth and wireframe use canvas with local SVG fallbacks for reduced motion. The globe pauses outside the viewport or when the page is hidden. The pause button controls both the globe and the orbit. Inter and DM Serif Display are served locally under the licenses in `public/fonts`.

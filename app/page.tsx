@@ -1,3 +1,4 @@
+import Globe from "@/component/globe";
 import { ArrowUpRight, Layers, Network, Terminal } from "lucide-react";
 import Navbar, { CopyEmail } from "@/component/navbar";
 import {
@@ -54,12 +55,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="globe" aria-hidden="true">
-            <div className="orbit">
-              <i />
-              <i />
-            </div>
-          </div>
+          <Globe />
         </div>
         <div className="strip">
           {highlights.map(({ icon: Icon, label, value, href }) => (

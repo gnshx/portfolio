@@ -270,6 +270,38 @@ h1 {
   transform: scale(1.08);
   pointer-events: none;
 }
+.globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.spin {
+  display: none;
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  pointer-events: auto;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--body);
+  background: var(--bg);
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .globe.ready {
+    background: radial-gradient(circle, var(--halo) 45%, transparent 70%);
+  }
+  .ready canvas {
+    opacity: 1;
+  }
+  .ready .spin {
+    display: inline-flex;
+  }
+}
 .orbit {
   position: absolute;
   width: 98%;
@@ -542,4 +574,27 @@ footer {
 
 .lead a {
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit i {
+    offset-path: ellipse(50% 50% at 50% 50%);
+    offset-rotate: 0deg;
+    transform: none;
+    left: 0;
+    top: 0;
+    animation: revolve 13s linear infinite;
+  }
+  .orbit i + i {
+    animation-delay: -6.5s;
+  }
+  .globe:not(.running) .orbit,
+  .globe:not(.running) .orbit i {
+    animation-play-state: paused;
+  }
+}
+@keyframes revolve {
+  to {
+    offset-distance: 100%;
+  }
 }
