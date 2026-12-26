@@ -1,64 +1,11 @@
-# Personal Portfolio
+# NDS Ganesh · Engineering portfolio
 
-My personal developer portfolio built with **Next.js, TypeScript, and Tailwind CSS**.
+[Production site](https://portfolio-coral-eight-sdxid7lynq.vercel.app)
 
-It showcases my projects, experience, education, technical skills, and achievements, with modern animations and an interactive **Vanta.js Globe** background.
+The homepage is a static Next.js page. The navigation, theme switch and email copy control use client-side React. The initial color scheme follows the system preference, with manual overrides stored in the browser.
 
-## Tech Stack
+Use Node.js 24 and run `npm ci`, then `npm run dev`. Check changes with `npm run lint` and `npm run build`.
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* Motion
-* Vanta.js
-* Three.js
+Project order, results, education and skills are in `component/content.ts`. The first two projects link to their engineering evidence. Update the highlights in `app/page.tsx` when changing the featured projects.
 
-## Getting Started
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/gnshx/<repository-name>.git
-cd <repository-name>
-```
-
-### Install Dependencies
-
-```bash
-npm install
-```
-
-### Run the Development Server
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000 in your browser.
-
-## Build
-
-```bash
-npm run build
-npm run start
-```
-
-## Sections
-
-* About Me
-* Education
-* Experience
-* Skills
-* Projects
-* Achievements
-* Contact
-
-## Author
-
-**Nukala Devi Sai Ganesh**
-
-Computer Science & Engineering — **IIT Bhilai**
-
-* GitHub: https://github.com/gnshx
-* Email: [devisaiganeshn@gmail.com](mailto:devisaiganeshn@gmail.com)
+The globe uses a dot projection of the [Natural Earth land dataset](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Both illustrations are local SVGs. The orbit respects reduced motion. Inter and DM Serif Display are served locally under the licenses in `public/fonts`.

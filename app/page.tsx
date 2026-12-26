@@ -1,184 +1,209 @@
-"use client";
+import { ArrowUpRight, Layers, Network, Terminal } from "lucide-react";
+import Navbar, { CopyEmail } from "@/component/navbar";
+import {
+  projects,
+  educationData,
+  achievements,
+  skillCategories,
+} from "@/component/content";
 
-import { motion } from "framer-motion";
-import VantaGlobe from "@/component/vanta-globe";
-import Navbar from "@/component/navbar";
-import About from "@/component/about";
-import Education from "@/component/education";
-import Experience from "@/component/experience";
-import Skill from "@/component/skill";
-import Project from "@/component/project";
-import Contact from "@/component/contact";
-import { Code2, Sparkles, Terminal, Award } from "lucide-react";
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+const email = "devisaiganeshn@gmail.com";
+const highlights = [
+  {
+    icon: Terminal,
+    label: "Institution",
+    value: "IIT Bhilai ’27",
+    href: "#education",
   },
-};
+  {
+    icon: Layers,
+    label: "Distributed systems",
+    value: "MiniDynamo",
+    href: "#minidynamo",
+  },
+  {
+    icon: Network,
+    label: "ML infrastructure",
+    value: "InferenceForge",
+    href: "#inferenceforge",
+  },
+];
 
 export default function Home() {
   return (
-    <>
-      <VantaGlobe />
-
-      <div className="relative z-10 min-h-screen">
-        <Navbar />
-
-        <main className="mx-auto max-w-5xl px-5 sm:px-8 pt-32 sm:pt-40 pb-24 space-y-24 sm:space-y-32">
-          {/* HERO SECTION */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative"
-          >
-            {/* Ambient Hero Glow */}
-            <div className="absolute -top-20 left-1/4 w-96 h-96 bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full" />
-            <div className="absolute -top-10 right-1/4 w-80 h-80 bg-cyan-500/10 blur-[100px] pointer-events-none rounded-full" />
-
-            {/* Status Pill */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6 backdrop-blur-md"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Available for Software Engineering Opportunities</span>
-            </motion.div>
-
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight mb-6 leading-[1.08]">
-              <span className="gradient-title">NDS Ganesh</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl leading-relaxed font-normal mb-8">
-              Computer Science undergraduate at{" "}
-              <span className="text-indigo-400 font-semibold underline decoration-indigo-500/40 underline-offset-4">
-                IIT Bhilai
-              </span>{" "}
-              building concurrent backend systems, retrieval pipelines, and test-verified AI tools.
+    <div id="top">
+      <Navbar />
+      <main className="wrap">
+        <div className="hero">
+          <div className="intro">
+            <p className="status">
+              Available for software engineering opportunities
             </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mb-14">
-              <a href="#projects" className="btn-primary">
-                <Code2 className="w-4 h-4" />
-                View Projects
+            <h1>NDS Ganesh</h1>
+            <p className="lead">
+              Computer Science undergraduate at{" "}
+              <a href="#education">IIT Bhilai</a> building distributed storage
+              systems, inference servers and AI tools.
+            </p>
+            <div className="actions">
+              <a className="primary" href="#projects">
+                View Projects <ArrowUpRight />
               </a>
-              <a href="#contact" className="btn-secondary">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
+              <a className="outline" href="#contact">
                 Get in Touch
               </a>
             </div>
-
-            {/* Quick Highlight Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-white/5">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <Terminal className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">Institution</p>
-                  <p className="text-sm text-white font-semibold">IIT Bhilai &apos;27</p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <Award className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">Systems</p>
-                  <p className="text-sm text-white font-semibold">FairLab scheduling</p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3.5">
-                <div className="p-2.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-medium">Applied AI</p>
-                  <p className="text-sm text-white font-semibold">FeedbackRAG retrieval</p>
-                </div>
-              </div>
+          </div>
+          <div className="globe" aria-hidden="true">
+            <div className="orbit">
+              <i />
+              <i />
             </div>
-          </motion.div>
-
-          {/* ABOUT SECTION */}
-          <motion.section
-            id="about"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <About />
-          </motion.section>
-
-          {/* EDUCATION SECTION */}
-          <motion.section
-            id="education"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Education />
-          </motion.section>
-
-          {/* EXPERIENCE SECTION */}
-          <motion.section
-            id="experience"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Experience />
-          </motion.section>
-
-          {/* SKILLS SECTION */}
-          <motion.section
-            id="skills"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Skill />
-          </motion.section>
-
-          {/* PROJECTS SECTION */}
-          <motion.section
-            id="projects"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Project />
-          </motion.section>
-
-          {/* CONTACT SECTION */}
-          <motion.section
-            id="contact"
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <Contact />
-          </motion.section>
-        </main>
-      </div>
-    </>
+          </div>
+        </div>
+        <div className="strip">
+          {highlights.map(({ icon: Icon, label, value, href }) => (
+            <a href={href} key={label}>
+              <Icon />
+              <span>
+                <small>{label}</small>
+                {value}
+              </span>
+            </a>
+          ))}
+        </div>
+        <section id="projects">
+          <h2>Selected projects</h2>
+          <div className="projects">
+            {projects.map((p, i) => (
+              <article
+                key={p.title}
+                id={p.title.toLowerCase().replaceAll(" ", "-")}
+              >
+                <div className="eyebrow">
+                  {String(i + 1).padStart(2, "0")} / {p.subtitle}
+                </div>
+                <h3>
+                  <a href={p.repo}>
+                    {p.title} <ArrowUpRight />
+                  </a>
+                </h3>
+                <p>{p.description}</p>
+                <ul>
+                  {p.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <div className="tags">
+                  {p.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+                <div className="links">
+                  <a href={p.repo}>
+                    Repository <ArrowUpRight />
+                  </a>
+                  {p.evidence && (
+                    <a href={p.repo + "/tree/main/" + p.evidence}>
+                      {p.linkText} <ArrowUpRight />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="about" className="split">
+          <h2>About me</h2>
+          <div>
+            <p>
+              I’m Nukala Devi Sai Ganesh, a Computer Science student at IIT
+              Bhilai graduating in 2027. I work primarily in Go, Python and
+              TypeScript.
+            </p>
+            <p>
+              I like testing what happens when a system is under pressure. For
+              MiniDynamo, I stopped the leader after a write and checked what
+              the next leader could read. For InferenceForge, I measured how
+              long short prompts waited behind longer generations.
+            </p>
+            <p>
+              Outside systems work, I enjoy competitive programming. I built{" "}
+              <a href="#codepulse">CodePulse</a> to understand where my practice
+              time goes.
+            </p>
+          </div>
+        </section>
+        <section id="education" className="split">
+          <h2>Education</h2>
+          <div>
+            {educationData.map((e) => (
+              <div key={e.institution} className="entry">
+                <small>{e.period}</small>
+                <h3>{e.institution}</h3>
+                <p>{e.degree}</p>
+                {e.details.map((d) => (
+                  <p key={d}>{d}</p>
+                ))}
+                {e.courses && (
+                  <details>
+                    <summary>Relevant coursework</summary>
+                    <p>{e.courses.join(" · ")}</p>
+                  </details>
+                )}
+              </div>
+            ))}
+            <details>
+              <summary>Academic achievements</summary>
+              {achievements.map((a) => (
+                <p key={a.exam}>
+                  {a.exam} · {a.rank}
+                </p>
+              ))}
+            </details>
+          </div>
+        </section>
+        <section id="experience" className="split">
+          <h2>Experience</h2>
+          <div>
+            <small>Jun 2026 – Aug 2026</small>
+            <h3>Software Engineering / QA Intern</h3>
+            <strong>Dass Scientific Research Labs</strong>
+            <p>
+              I tested applications against functional requirements, reproduced
+              reported defects and worked with developers to isolate the causes
+              of unexpected behavior.
+            </p>
+          </div>
+        </section>
+        <section id="skills" className="split">
+          <h2>Skills</h2>
+          <div>
+            {skillCategories.map((c) => (
+              <div className="entry" key={c.title}>
+                <strong>{c.title}</strong>
+                <p>{c.skills.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section id="contact">
+          <h2>Get in touch</h2>
+          <div className="links">
+            <a href={"mailto:" + email}>{email}</a>
+            <CopyEmail email={email} />
+            <a href="https://github.com/gnshx">
+              GitHub <ArrowUpRight />
+            </a>
+            <a href="https://www.linkedin.com/in/devi-sai-ganesh-nukala-186a45365/">
+              LinkedIn <ArrowUpRight />
+            </a>
+          </div>
+        </section>
+        <footer>
+          © NDS Ganesh <a href="#top">Back to top ↑</a>
+        </footer>
+      </main>
+    </div>
   );
 }
