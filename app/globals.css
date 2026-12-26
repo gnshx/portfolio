@@ -21,6 +21,7 @@
   --title: Inter, Arial, sans-serif;
   --weight: 760;
   --tracking: -0.063em;
+  --earth: url(/earth.svg);
   --halo: #1cffaf16;
   --sun: block;
   --moon: none;
@@ -37,6 +38,7 @@
   --title: Display, Georgia, serif;
   --weight: 400;
   --tracking: -0.035em;
+  --earth: url(/earth-light.svg);
   --halo: transparent;
   --sun: none;
   --moon: block;
@@ -54,6 +56,7 @@
     --title: Display, Georgia, serif;
     --weight: 400;
     --tracking: -0.035em;
+    --earth: url(/earth-light.svg);
     --halo: transparent;
     --sun: none;
     --moon: block;
@@ -262,7 +265,7 @@ h1 {
   aspect-ratio: 1;
   position: relative;
   background:
-    url(/earth.svg) center/100% no-repeat,
+    var(--earth) center/100% no-repeat,
     radial-gradient(circle, var(--halo) 45%, transparent 70%);
   transform: scale(1.08);
   pointer-events: none;

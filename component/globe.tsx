@@ -31,16 +31,16 @@ function earthPoints() {
   return layers;
 }
 
-function createRenderer(ctx: CanvasRenderingContext2D) {
+function createRenderer(ctx: CanvasRenderingContext2D, light: boolean) {
   const points = earthPoints();
   const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 240);
-  shade.addColorStop(0, "#0c211d");
-  shade.addColorStop(0.75, "#091716");
-  shade.addColorStop(0.97, "#123b33");
-  shade.addColorStop(1, "#4a9b85");
+  shade.addColorStop(0, light ? "#fffaf1" : "#0c211d");
+  shade.addColorStop(0.75, light ? "#f9ecdc" : "#091716");
+  shade.addColorStop(0.97, light ? "#f1d4b8" : "#123b33");
+  shade.addColorStop(1, light ? "#ce9071" : "#4a9b85");
   const highlight = ctx.createRadialGradient(-120, -160, 0, -120, -160, 340);
-  highlight.addColorStop(0, "#81ffcf40");
-  highlight.addColorStop(1, "#12292200");
+  highlight.addColorStop(0, light ? "#ffffff88" : "#81ffcf40");
+  highlight.addColorStop(1, light ? "#fffaf100" : "#12292200");
   return (seconds: number) => {
     ctx.clearRect(-300, -300, 600, 600);
     const angle = (seconds * Math.PI) / 24;
@@ -58,7 +58,7 @@ function createRenderer(ctx: CanvasRenderingContext2D) {
     ctx.fill();
     points.forEach((group, k) => {
       const size = [1, 1.2, 1.6, 2, 2.3, 2.7][k];
-      ctx.fillStyle = "#a4ffdc";
+      ctx.fillStyle = light ? "#913410" : "#a4ffdc";
       ctx.globalAlpha = [0.22, 0.46, 0.42, 0.58, 0.78, 1][k];
       for (const [x, y, z] of group) {
         const rotatedZ = z * cos - x * sin;
@@ -81,6 +81,8 @@ export default function Globe() {
     if (!canvas || !ctx) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
+    const systemLight = matchMedia("(prefers-color-scheme: light)");
+    let light = false;
     let draw: ReturnType<typeof createRenderer> | undefined;
     let frame = 0,
       previous = 0,
@@ -110,10 +112,13 @@ export default function Globe() {
         Math.round(canvas.clientWidth * devicePixelRatio),
       );
       if (!size) return;
-      if (canvas.width !== size || !draw) {
+      const isLight =
+        getComputedStyle(document.documentElement).colorScheme === "light";
+      if (canvas.width !== size || !draw || isLight !== light) {
+        light = isLight;
         canvas.width = canvas.height = size;
         ctx.setTransform(size / 600, 0, 0, size / 600, size / 2, size / 2);
-        draw = createRenderer(ctx);
+        draw = createRenderer(ctx, light);
       }
       draw(elapsed / 1000);
       root.classList.add("ready");
@@ -127,18 +132,24 @@ export default function Globe() {
     view.observe(canvas);
     const resize = new ResizeObserver(refresh);
     resize.observe(canvas);
-    const pauseObserver = new MutationObserver(refresh);
-    pauseObserver.observe(canvas.parentElement!, {
+    const stateObserver = new MutationObserver(refresh);
+    stateObserver.observe(canvas.parentElement!, {
       attributes: true,
       attributeFilter: ["data-paused"],
     });
+    stateObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    systemLight.addEventListener("change", refresh);
     reduce.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       cancelAnimationFrame(frame);
       view.disconnect();
       resize.disconnect();
-      pauseObserver.disconnect();
+      stateObserver.disconnect();
+      systemLight.removeEventListener("change", refresh);
       reduce.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
