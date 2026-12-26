@@ -31,25 +31,8 @@ function earthPoints() {
   return layers;
 }
 
-function wireframe() {
-  return Array.from({ length: 66 }, (_, j) => {
-    const a = (j * Math.PI) / 66;
-    return Array.from({ length: 181 }, (_, i): Point => {
-      const t = i * 2 * rad;
-      const angle =
-        a + 1.4 * Math.cos(t) + 0.58 * Math.sin(2 * a + 2 * Math.cos(t));
-      return [
-        Math.sin(t) * Math.cos(angle),
-        -Math.cos(t),
-        Math.sin(t) * Math.sin(angle),
-      ];
-    });
-  });
-}
-
 function createRenderer(ctx: CanvasRenderingContext2D) {
-  const points = earthPoints(),
-    lines = wireframe();
+  const points = earthPoints();
   const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 240);
   shade.addColorStop(0, "#0c211d");
   shade.addColorStop(0.75, "#091716");
@@ -58,49 +41,34 @@ function createRenderer(ctx: CanvasRenderingContext2D) {
   const highlight = ctx.createRadialGradient(-120, -160, 0, -120, -160, 340);
   highlight.addColorStop(0, "#81ffcf40");
   highlight.addColorStop(1, "#12292200");
-  return (seconds: number, dark: boolean) => {
+  return (seconds: number) => {
     ctx.clearRect(-300, -300, 600, 600);
     const angle = (seconds * Math.PI) / 24;
     const sin = Math.sin(angle),
       cos = Math.cos(angle);
-    const tilt = (dark ? 20 : 27) * rad;
+    const tilt = 20 * rad;
     const up = Math.cos(tilt),
       depth = Math.sin(tilt);
     ctx.beginPath();
     ctx.arc(0, 0, 240, 0, 2 * Math.PI);
-    if (dark) {
-      ctx.fillStyle = shade;
-      ctx.fill();
-      ctx.fillStyle = highlight;
-      ctx.fill();
-      points.forEach((group, k) => {
-        const size = [1, 1.2, 1.6, 2, 2.3, 2.7][k];
-        ctx.fillStyle = "#a4ffdc";
-        ctx.globalAlpha = [0.22, 0.46, 0.42, 0.58, 0.78, 1][k];
-        for (const [x, y, z] of group) {
-          const rotatedZ = z * cos - x * sin;
-          if (y * depth + rotatedZ * up <= 0) continue;
-          const px = 239 * (x * cos + z * sin),
-            py = 239 * (rotatedZ * depth - y * up);
-          ctx.fillRect(px - size / 2, py - size / 2, size, size);
-        }
-      });
-      ctx.globalAlpha = 1;
-    } else {
-      ctx.strokeStyle = "#30231bbb";
-      ctx.lineWidth = 0.7;
-      ctx.stroke();
-      for (const line of lines) {
-        ctx.beginPath();
-        for (const [x, y, z] of line) {
-          ctx.lineTo(
-            240 * (x * cos + z * sin),
-            240 * ((z * cos - x * sin) * depth - y * up),
-          );
-        }
-        ctx.stroke();
+
+    ctx.fillStyle = shade;
+    ctx.fill();
+    ctx.fillStyle = highlight;
+    ctx.fill();
+    points.forEach((group, k) => {
+      const size = [1, 1.2, 1.6, 2, 2.3, 2.7][k];
+      ctx.fillStyle = "#a4ffdc";
+      ctx.globalAlpha = [0.22, 0.46, 0.42, 0.58, 0.78, 1][k];
+      for (const [x, y, z] of group) {
+        const rotatedZ = z * cos - x * sin;
+        if (y * depth + rotatedZ * up <= 0) continue;
+        const px = 239 * (x * cos + z * sin),
+          py = 239 * (rotatedZ * depth - y * up);
+        ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
-    }
+    });
+    ctx.globalAlpha = 1;
   };
 }
 
@@ -112,18 +80,17 @@ export default function Globe() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const light = matchMedia("(prefers-color-scheme: light)");
+
     let draw: ReturnType<typeof createRenderer> | undefined;
     let frame = 0,
       previous = 0,
       elapsed = 0,
-      visible = false,
-      dark = true;
+      visible = false;
     function tick(now: number) {
       if (now - previous >= 1000 / 30) {
         if (previous) elapsed += Math.min(now - previous, 100);
         previous = now;
-        draw?.(elapsed / 1000, dark);
+        draw?.(elapsed / 1000);
       }
       frame = requestAnimationFrame(tick);
     }
@@ -131,7 +98,7 @@ export default function Globe() {
       cancelAnimationFrame(frame);
       previous = 0;
       const root = canvas.parentElement!;
-      dark = getComputedStyle(document.documentElement).colorScheme === "dark";
+
       const active = visible && !document.hidden && !reduce.matches;
       root.classList.toggle(
         "running",
@@ -148,7 +115,7 @@ export default function Globe() {
         ctx.setTransform(size / 600, 0, 0, size / 600, size / 2, size / 2);
         draw = createRenderer(ctx);
       }
-      draw(elapsed / 1000, dark);
+      draw(elapsed / 1000);
       root.classList.add("ready");
       if (!root.hasAttribute("data-paused"))
         frame = requestAnimationFrame(tick);
@@ -160,25 +127,19 @@ export default function Globe() {
     view.observe(canvas);
     const resize = new ResizeObserver(refresh);
     resize.observe(canvas);
-    const theme = new MutationObserver(refresh);
-    theme.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    theme.observe(canvas.parentElement!, {
+    const pauseObserver = new MutationObserver(refresh);
+    pauseObserver.observe(canvas.parentElement!, {
       attributes: true,
       attributeFilter: ["data-paused"],
     });
-    for (const query of [reduce, light])
-      query.addEventListener("change", refresh);
+    reduce.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       cancelAnimationFrame(frame);
       view.disconnect();
       resize.disconnect();
-      theme.disconnect();
-      for (const query of [reduce, light])
-        query.removeEventListener("change", refresh);
+      pauseObserver.disconnect();
+      reduce.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
