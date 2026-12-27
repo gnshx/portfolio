@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://nds-ganesh.vercel.app/" },
   title: "NDS Ganesh | Systems & ML Engineering",
   description:
     "Nukala Devi Sai Ganesh, Computer Science at IIT Bhilai. Distributed storage, inference scheduling and applied AI projects with tests and benchmarks.",

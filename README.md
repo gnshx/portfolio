@@ -1,6 +1,6 @@
 # NDS Ganesh · Engineering portfolio
 
-[Production site](https://portfolio-coral-eight-sdxid7lynq.vercel.app)
+[Production site](https://nds-ganesh.vercel.app)
 
 The homepage is a static Next.js page. The navigation, theme switch and email copy control use client-side React. The initial color scheme follows the system preference, with manual overrides stored in the browser.
 
